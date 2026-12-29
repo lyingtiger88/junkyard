@@ -1,0 +1,30 @@
+name: Package Afsaneh Exam Sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package exam source files
+        run: |
+          mkdir -p /tmp/afsaneh-exam
+          cp "امتحانات/افسانه/DOC-20261222-WA0002.pdf" /tmp/afsaneh-exam/
+          cp "امتحانات/افسانه/DOC-20261222-WA0003.pdf" /tmp/afsaneh-exam/
+          cp "امتحانات/افسانه/DOC-20261228-WA0009.pdf" /tmp/afsaneh-exam/
+          cp "امتحانات/افسانه/نمونه سربرگ  امتحانی 1404 - 1405.docx" /tmp/afsaneh-exam/
+
+      - name: Upload source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: afsaneh-exam-source-files
+          path: /tmp/afsaneh-exam/
+          if-no-files-found: error
+          retention-days: 3
